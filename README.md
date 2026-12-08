@@ -73,6 +73,27 @@ Alternatively, download the same file, edit the settings at its top, and use Sou
 
 The two Excel workbooks are always written by the one-shot workflow. Sequence files depend on `create_genbank`; DNA also requires `create_dna`, `processx` and an available SnapGene CLI. Lost replicons receive manifest entries instead of empty sequence files. SnapGene sessions that are already open are left running, with conversion status recorded in the manifest.
 
+## Tested environment, install time and demo
+
+- **Tested on:** macOS 27.2 on an Apple M5 Pro (15 cores, 48 GB RAM), R 4.6.1, breseqConverter 1.1.0.
+- **Typical install time:** under 1 minute for the R libraries in step 1.
+- **Demo data:** five breseq HTML reports with their reference GenBank, GFF and eggNOG files are in [`inst/extdata`](inst/extdata).
+- **Demo run:**
+
+```r
+system("git clone --depth 1 https://github.com/JAEYOONSUNG/breseqConverter.git")
+options(breseqConverter.one_shot.config = list(
+  input_dir = "breseqConverter/inst/extdata",
+  reference_file = "breseqConverter/inst/extdata/GCF_030376765.1.gbff",
+  output_dir = "breseqConverter_demo",
+  create_dna = FALSE
+))
+source("breseqConverter/inst/scripts/one_shot.R")
+```
+
+- **Expected output:** `breseqConverter_demo/` with the two Excel workbooks, `plots/circos_NZ_CP128453.pdf` and `changed_sequences/` (one GenBank and FASTA file per sample).
+- **Expected run time:** about 2–3 minutes.
+
 ## One-shot configuration
 
 Settings can be edited at the top of `one_shot.R`, or passed as lower-case keys through `options(breseqConverter.one_shot.config = list(...))` before sourcing it.

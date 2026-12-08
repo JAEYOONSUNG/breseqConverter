@@ -408,9 +408,9 @@ export_changed_sequences_to_genbank <- function(reference_file, mutation_list, o
     if (nrow(calls)) {
       names(calls) <- .breseq_text(names(calls))
       seq_col <- intersect(c("seq id", "seq_id", "seqid"), names(calls))
-      if (!length(seq_col)) stop("Final mutation rows need a replicon ID column")
-      if (any(!.breseq_seq(calls[[seq_col[1]]]) %in% ids)) stop("Mutation rows contain an unknown replicon ID")
-      keep <- .breseq_seq(calls[[seq_col[1]]]) == record$seq_id
+      if (!length(seq_col) && length(records) != 1L) stop("Final mutation rows need a replicon ID column")
+      if (length(seq_col) && any(!.breseq_seq(calls[[seq_col[1]]]) %in% ids)) stop("Mutation rows contain an unknown replicon ID")
+      keep <- if (length(seq_col)) .breseq_seq(calls[[seq_col[1]]]) == record$seq_id else rep(TRUE, nrow(calls))
       if ("annotation" %in% names(calls)) keep <- keep &
         !(tolower(.breseq_text(calls$annotation)) %in% "coverage-derived del display")
       if ("evidence" %in% names(calls)) keep <- keep & !(calls$evidence %in% "COVERAGE_RATIO")
